@@ -26,3 +26,6 @@ jobs:
         run: |
           pip install matplotlib
           python ground_station/rf_logger.py --simulate
+
+      - name: Verify RadioLib-to-ICD v1.0 fixture
+        run: python3 tests/test_rf_icd_contract.py
