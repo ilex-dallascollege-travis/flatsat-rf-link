@@ -1,0 +1,28 @@
+name: FlatSat HIL CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build and Run C++17 CCSDS & ConOps FSM Tests
+        run: |
+          g++ -std=c++17 -Wall -Wextra -O2 tests/test_hil_loop.cpp -o test_hil_loop
+          ./test_hil_loop
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Dependencies & Run RF Logger Dry-Run
+        run: |
+          pip install matplotlib
+          python ground_station/rf_logger.py --simulate

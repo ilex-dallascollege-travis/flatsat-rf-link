@@ -1,0 +1,5 @@
+*.exe
+*.o
+rf_telemetry.jsonl
+__pycache__/
+*.pyc
